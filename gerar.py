@@ -5,6 +5,7 @@ Este site só põe o domínio dela na frente: aldenquesada.org/<código> → …
 
 - Uma página por link ativo da marca Alden Quesada Owner, com o título real do destino (prévia certa no Facebook,
   resposta 200 para o robô do Facebook, que assim não conta clique).
+- O que vier depois do código (?o=<envio> das automações de Direct, utm) passa adiante intacto.
 - 404.html repassa qualquer código novo que ainda não tem página (gerar de novo depois cria a página dele).
 
 Uso: python3 gerar.py   (lê os links pela API do Supabase com o PAT do chaveiro `supabase_pat`), depois commit + push.
@@ -62,7 +63,7 @@ def pagina(codigo: str, destino: str) -> str:
 <meta property="og:title" content="{t}"><meta property="og:type" content="website">
 <meta property="og:url" content="{DOMINIO}/{codigo}">
 <meta http-equiv="refresh" content="0;url={alvo}">
-<script>location.replace({json.dumps(alvo)})</script>
+<script>location.replace({json.dumps(alvo)} + location.search + location.hash)</script>
 </head><body><p><a href="{alvo}">{t}</a></p></body></html>
 """
 

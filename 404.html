@@ -5,7 +5,7 @@
   // Código novo que ainda não tem página própria: repassa direto ao encurtador do adspy (que conta o clique).
   (function () {
     var c = location.pathname.replace(/^\/+|\/+$/g, '');
-    if (/^[A-Za-z0-9_-]{12}$/.test(c)) location.replace('https://oqboitkpcvuaudouwvkl.supabase.co/functions/v1/l/' + c);
+    if (/^[A-Za-z0-9_-]{12}$/.test(c)) location.replace('https://oqboitkpcvuaudouwvkl.supabase.co/functions/v1/l/' + c + location.search + location.hash);
     else location.replace('https://aldenquesada.github.io/');
   })();
 </script>

@@ -896,6 +896,8 @@ a.cta{text-wrap:balance}
   .dn{padding-top:110px}
   .dn-cena{position:absolute;top:-6px;left:auto;right:-30px;margin:0;font-size:min(19px,1.32vw)}
   .dc-lecho{top:36.2em;animation-name:dc-aparta-pc}.dn-cama.dn-cena .dn-queda{top:9em}.dn-cama .dn-sombra{top:34.6em}.dc-arriba{top:9.2em}.dc-preso{top:19em}.dc-alden{top:33em}
+  /* la cama y el libro llegan a 36em: la lista va siempre debajo, tenga el titular los renglones que tenga */
+  .dn:has(>.dn-cama)::before{content:'';float:right;width:1px;height:calc(36em - 84px);font-size:min(19px,1.32vw)}.dn-cama~.dn-checks{clear:right}
   .dc-idea-1{top:10em}.dc-idea-2{top:6em}.dc-idea-3{top:11em}.dc-lazo{top:15em}
   .dn-entra{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6em);mask-image:linear-gradient(90deg,transparent,#000 6em)}
   .dn-flecha{top:26px;right:auto;left:calc(100% + 10px);width:min(80px,5.6vw);transform:none}

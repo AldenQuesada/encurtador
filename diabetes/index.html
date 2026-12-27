@@ -782,7 +782,8 @@ a.cta{text-wrap:balance}
 /* heroi.mockup: baja de canto y se abre en el mockup original del autor, sin rehacerlo */
 .dn-canto{transform:rotateY(-90deg);animation:none}.dn-canto .dn-folhas{animation:dn-off .01s 7.5s forwards}
 .dn-mock{position:absolute;left:-.3em;right:-1.7em;top:-1em;height:31.6em;animation:dn-on .01s 7.5s both,dn-abre .75s 7.5s cubic-bezier(.3,0,.2,1.12) both,dn-mece 6s 8.4s ease-in-out infinite}
-.dn-mock img{display:block;height:100%;width:auto;max-width:none;margin:0 auto}
+/* el mockup original nunca se estira: manda su proporción (gana a .dn-cena img, que pone width:100%) */
+.heroi-done .dn-cena .dn-mock img{display:block;height:100%;width:auto;max-width:none;margin:0 auto}
 @keyframes dn-abre{0%{transform:scaleX(.13)}100%{transform:none}}
 @keyframes dn-mece{0%,100%{transform:none}50%{transform:rotateY(7deg)}}
 .dn-frente{inset:0;transform:translateZ(1.3em)}.dn-verso{inset:0;transform:rotateY(180deg) translateZ(1.3em);background:#e9ecf2;border-radius:.2em}

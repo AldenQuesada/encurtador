@@ -959,6 +959,7 @@ a.cta{text-wrap:balance}
 .da-yo{margin-top:46px}.da-yo img{display:block;width:168px;height:240px;object-fit:cover;margin:0 auto 34px;border-radius:0;box-shadow:-12px 8px 16px rgba(0,0,0,.28)}
 .da p{margin-bottom:27px}
 .da-linea{position:relative;display:grid;gap:0;max-width:323px;margin:38px auto 44px}.da-hilo{display:none}
+.da h3.da-tri{font-size:clamp(25px,7.6vw,35px);line-height:1.3;margin:46px 0 0}.da-tri+.da-linea{margin-top:28px}
 .da-card{position:relative;padding-bottom:104px}.da-caja{position:relative;overflow:hidden;background:#e6f0f6;border-radius:8px;height:385px;display:flex;flex-direction:column;align-items:center;padding:30px 14px 0}
 .da-caja>img{display:block;width:auto;max-width:94%;height:226px;object-fit:contain;margin:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}
 .da-caja strong{font:700 21px/1.22 Poppins,sans-serif;color:#000;margin:22px 0 7px;letter-spacing:-.01em}.da-caja span{font:400 16.5px/1.5 Poppins,sans-serif;color:#000}
@@ -975,6 +976,7 @@ a.cta{text-wrap:balance}
   .da h2{font-size:50px;line-height:1.2}.da-yo{display:grid;grid-template-columns:168px 1fr;gap:44px;align-items:start;text-align:left;margin-top:50px}.da-yo img{margin:0}.da-yo p{line-height:1.6}.da-yo p:last-child{margin-bottom:0}
   .da-linea{max-width:none;grid-template-columns:repeat(3,1fr);grid-template-rows:385px 113px 385px 83px;column-gap:29.5px;margin:48px 0 62px}
   .da-card{padding:0;height:385px;grid-row:1}.da-card:nth-of-type(n+4){grid-row:3}.da-card:nth-of-type(4){grid-column:3}.da-card:nth-of-type(5){grid-column:2}.da-card:nth-of-type(6){grid-column:1}
+  .da-linea.da-7{grid-template-columns:repeat(12,1fr)}.da-7 .da-card{grid-column:span 4}.da-7 .da-card:nth-of-type(n+4) .da-caja{padding-top:22px}.da-7 .da-card:nth-of-type(n+4) .da-caja>img{height:212px}.da-7 .da-card:nth-of-type(4){grid-column:10/13}.da-7 .da-card:nth-of-type(5){grid-column:7/10}.da-7 .da-card:nth-of-type(6){grid-column:4/7}.da-7 .da-card:nth-of-type(7){grid-column:1/4}
   .da-ano{bottom:auto;top:calc(100% + 32px)}
   .da-hilo{display:block;position:absolute;left:0;top:0;width:100%;height:966px;overflow:visible;fill:none;stroke:#3f4347;stroke-width:3;filter:url(#da-tiza)}.da-hilo path{vector-effect:non-scaling-stroke}
   .da-despues,.da-cierre{text-align:left}.da h3.da-num{font-size:35px;margin-top:48px}.da-num b{font-size:50px}
@@ -1434,7 +1436,9 @@ h2 .lin{white-space:nowrap}
     var n = c.numero || {}, cora = '<svg class="da-cora" viewBox="0 0 60 60" aria-hidden="true"><path filter="url(#da-tiza)" d="M30 52C8 36 4 24 9 15c6-10 18-7 21 4 3-11 16-14 21-4 5 9 0 21-21 37z" fill="#f6b9c2" stroke="#c2405a" stroke-width="3" stroke-linejoin="round"/></svg>';
     return '<section class="faixa dq da"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="da-tiza" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg><div class="dq-in"><h2>' + t(c.titulo) + '</h2>' +
       '<div class="da-yo">' + img(c.foto, c.foto_alt) + '<div>' + ps(c.intro) + '</div></div>' +
-      (L ? '<div class="da-linea">' + (c.tarjetas.length === 6 ? '<svg class="da-hilo" viewBox="0 0 1028 966" preserveAspectRatio="none" aria-hidden="true"><path d="M161 442H1052V940H161"/></svg>' : '') + L + '</div>' : '') +
+      (L && c.trilogia ? '<h3 class="da-tri">' + t(c.trilogia) + '</h3>' : '') +
+      // 6 libros: 3 + 3. 7 libros: la trilogía arriba (3) y los otros 4 debajo.
+      (L ? '<div class="da-linea' + (c.tarjetas.length === 7 ? ' da-7' : '') + '">' + (/^[67]$/.test(c.tarjetas.length) ? '<svg class="da-hilo" viewBox="0 0 1028 966" preserveAspectRatio="none" aria-hidden="true"><path d="M161 442H1052V940H' + (c.tarjetas.length === 7 ? 117 : 161) + '"/></svg>' : '') + L + '</div>' : '') +
       '<div class="da-despues">' + ps(c.despues) + '</div>' +
       (n.grande ? '<h3 class="da-num">' + t(n.texto) + ' <b>' + t(n.grande) + '<svg viewBox="0 0 460 16" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#da-tiza)" d="M4 11C120 4 330 3 456 7" fill="none" stroke="#5b9bf0" stroke-width="6" stroke-linecap="round"/></svg></b></h3>' : '') +
       (n.imagen ? '<div class="da-prueba">' + (n.nota ? '<span class="da-nota">' + esc(n.nota) + '</span>' : '') + '<svg class="da-fle" viewBox="0 0 190 88" aria-hidden="true"><path filter="url(#da-tiza)" d="M172 22C120-14 40 6 14 74M4 54l10 22 20-14"/></svg>' + img(n.imagen, n.alt) + cora + cora + cora + cora + '</div>' : '') +

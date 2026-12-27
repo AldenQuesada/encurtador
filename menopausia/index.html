@@ -1212,8 +1212,13 @@ h2 .lin{white-space:nowrap}
       var limpa = function(v){ return String(v || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 40); };
       // Cakto lê as utm_* do link do checkout e devolve na venda (webhook): o adspy sabe de qual anúncio veio.
       if (/(^|\.)cakto\.com\.br$/.test(d.hostname)) {
+        // A origem da venda é a da chegada (bio, direct, story, perfil, paid), nunca um valor fixo do link no banco.
+        d.searchParams.delete('utm_source'); d.searchParams.delete('utm_medium');
+        if (limpa(url.get('utm_campaign'))) d.searchParams.delete('utm_campaign');
         ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
           var v = limpa(url.get(k));
+          // O adspy lê «facebook» como anúncio pago: a visita não paga vai com nome próprio.
+          if (k === 'utm_source' && v === 'facebook' && limpa(url.get('utm_medium')) !== 'paid') v = 'facebook_perfil';
           if (v && !d.searchParams.has(k)) d.searchParams.set(k, v);
         });
         // sck = qual página/quiz vendeu (o slug no banco): duas páginas podem vender o mesmo produto da Cakto.

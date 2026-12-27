@@ -68,6 +68,12 @@ def pagina(codigo: str, destino: str) -> str:
 """
 
 
+def propia(p: Path) -> bool:
+    """Solo se borran páginas hechas aquí. `adulto-mayor` también tiene 12 letras y es la página de venta de un libro."""
+    f = p / 'index.html'
+    return f.exists() and BASE in f.read_text(encoding='utf-8')
+
+
 def main():
     ls = links()
     vivos = set()
@@ -79,7 +85,7 @@ def main():
         (pasta / 'index.html').write_text(pagina(l['codigo'], l['destino']), encoding='utf-8')
         vivos.add(l['codigo'])
     for p in RAIZ.iterdir():   # link desativado no adspy: a página sai (a 404 ainda repassa, e o adspy recusa)
-        if p.is_dir() and re.fullmatch(r'[A-Za-z0-9_-]{12}', p.name) and p.name not in vivos:
+        if p.is_dir() and re.fullmatch(r'[A-Za-z0-9_-]{12}', p.name) and p.name not in vivos and propia(p):
             (p / 'index.html').unlink(missing_ok=True)
             p.rmdir()
     print(f'{len(vivos)} links com página')

@@ -3,7 +3,7 @@
  'use strict';
  var KEY='instituto_journey_v1',ID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
  var TTL=30*60*1000,MAX=24*60*60*1000,route=location.pathname==='/test-insomnio/'?'quiz':location.pathname==='/test-insomnio/metodo/'?'sales':null;
- if(!route&&location.hostname==='aldenquesada.org'&&/^\/(insomnio|menopausia|diabetes|adulto-mayor)\/$/.test(location.pathname))route='sales';
+ if(!route&&location.hostname==='aldenquesada.org'&&/^\/(insomnio|menopausia|diabetes|complicaciones|adulto-mayor)\/$/.test(location.pathname))route='sales';
  var url=new URL(location.href),bio=url.searchParams.get('aq_bio'),flow=url.searchParams.get('aq_flow'),flag=url.searchParams.get('aq_i');
  var incoming=url.searchParams.has('aq_bio')||url.searchParams.has('aq_flow'),state=null,page='',internal=false,blocked=false;
  // Consume our own opaque parameters before any advertising SDK reads the URL.

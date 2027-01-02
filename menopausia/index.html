@@ -1022,7 +1022,7 @@ a.cta{text-wrap:balance}
 .dr-dichos figcaption{display:flex;flex-direction:column;align-items:center;gap:16px;font:400 16px/1.6 Poppins,sans-serif;color:#000}.dr-dichos figcaption b,.dr-dichos figcaption i{display:block}
 #pagina .dr-dichos img{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 12%;margin:0;box-shadow:none;flex:none}
 .dr-fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dr-fotos figure{padding:10px}.dr-dichos+.dr-fotos{margin-top:20px}
-#pagina .dr-fotos img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:2/3;object-fit:cover;margin:0;border-radius:4px;box-shadow:none}
+#pagina .dr-fotos img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:2/3;object-fit:cover;margin:0;border-radius:4px;box-shadow:none}#pagina .dr-f34 img{aspect-ratio:3/4}
 #pagina [data-bloco="lectores"] .dr-dichos:first-of-type,#pagina [data-bloco="lectores"] .dr-fotos:first-of-type{margin-top:64px}
 @media(min-width:760px){.dr-dichos{columns:2;column-gap:20px}.dr-dichos figure{padding:60px 44px 40px;text-align:left}.dr-dichos figcaption{flex-direction:row;gap:22px}.dr-fotos{grid-template-columns:repeat(4,1fr);gap:20px}.dr-fotos figure{padding:20px}}
 #pagina [data-bloco="lectores"] .dr-mural{margin:64px 0 0} /* segunda pantalla: libra la flecha redonda del héroe */
@@ -1475,7 +1475,7 @@ h2 .lin{white-space:nowrap}
         return (dichos.length ? '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap"><div class="dr-dichos">' + dichos.map(function(f){
             return '<figure>' + (f.frase ? '<p class="dr-frase">' + t(f.frase) + '</p>' : '') + '<blockquote>' + t(f.texto) + '</blockquote><figcaption>' + (f.imagen ? fotoDe(f) : '') +
               '<span><b>' + esc(f.nombre || '') + '</b>' + (f.cargo ? '<i>' + esc(f.cargo) + '</i>' : '') + '</span></figcaption></figure>'; }).join('') + '</div>' : '') +
-          (solas.length ? '<div class="dr-fotos">' + solas.map(function(f){ return '<figure>' + fotoDe(f) + '</figure>'; }).join('') + '</div>' : '');
+          (solas.length ? '<div class="dr-fotos' + (x.formato === '3:4' ? ' dr-f34' : '') + '">' + solas.map(function(f){ return '<figure>' + fotoDe(f) + '</figure>'; }).join('') + '</div>' : '');
       }
       // Lista de casillas en dos columnas y botón con el precio debajo, como en la referencia.
       if (x.casillas) return '<div class="dr-cas">' + x.casillas.map(function(col){ return '<ul>' + col.map(function(i){ return '<li><svg viewBox="0 0 32 31" aria-hidden="true"><path d="M3 5C11 3.500 18 4.500 27 4c-.5 8 .5 15 0 23-8 1-16 0-23.500 1C4 20 3 12 3.500 4"/><path d="M9 15l5.500 6.500L30 2"/></svg><span>' + t(i) + '</span></li>'; }).join('') + '</ul>'; }).join('') + '</div>';

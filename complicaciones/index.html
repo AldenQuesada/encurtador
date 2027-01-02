@@ -892,7 +892,14 @@ a.cta{text-wrap:balance}
 .dn-checks svg{flex:none;width:46px;height:46px;fill:none;stroke:#3b7de0;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .dn-seta{position:absolute;left:50%;bottom:-35px;width:70px;height:70px;margin-left:-35px;border-radius:50%;border:6px solid #fff;background:#2f314a;cursor:pointer;display:grid;place-items:center;padding:0}
 .dn-seta svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:350px){.heroi-done .dn-tit h1{font-size:26px}.heroi-done .dn-tit h2{font-size:32px}}
+@media(max-width:350px){.heroi-done .dn-tit h2{font-size:32px}}
+/* Celular (Alden, 02/01/2027): «Nuevo Libro Digital Revela» en un renglón, libro un 9 % mayor y titular pegado al último dibujo. */
+@media(max-width:999px){
+  .heroi-done .dn-tit h1{font-size:min(30.8px,calc((100vw - 30px)/13.75))}
+  .dn-cena{margin-bottom:-5.7em}.dn-sola{margin-bottom:-6.6em}.dn-cama{margin-bottom:-4.4em}
+  .dn-queda{font-size:1.09em;top:2.5em;margin-left:-1.65em}.dn-sombra{top:34.7em}.dn-gluco{top:33.5em}
+  .dn-cama .dn-tela{top:-3.4em;bottom:3.4em}.dn-cama.dn-cena .dn-queda{top:8.9em;margin-left:-1.94em}.dn-cama .dn-sombra{top:36.6em}
+}
 @media(min-width:1000px){
   #pagina > section.faixa.heroi.heroi-done{padding:0 30px 66px}
   .dn{padding-top:110px}

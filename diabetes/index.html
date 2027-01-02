@@ -896,10 +896,13 @@ a.cta{text-wrap:balance}
 /* Celular (Alden, 02/01/2027): «Nuevo Libro Digital Revela» en un renglón, libro un 9 % mayor y titular pegado al último dibujo. */
 @media(max-width:999px){
   .heroi-done .dn-tit h1{font-size:min(30.8px,calc((100vw - 30px)/13.75))}
+  /* heroi.titular_em: renglones dictados por Alden, sin partir ninguno; es el ancho en em del mas largo */
+  .heroi-done .dn-fijo{margin:0 -5px;white-space:nowrap}.heroi-done .dn-fijo h2{font-size:min(38px,calc((100vw - 20px)/var(--tit-em)));line-height:1.25;margin-top:4px}.heroi-done .dn-fijo h1{font-size:min(30.8px,calc((100vw - 20px)/var(--tit-em)*.82))}
   .dn-cena{margin-bottom:-5.7em}.dn-sola{margin-bottom:-6.6em}.dn-cama{margin-bottom:-4.4em}
   .dn-queda{font-size:1.09em;top:2.5em;margin-left:-1.65em}.dn-sombra{top:34.7em}.dn-gluco{top:33.5em}
   .dn-cama .dn-tela{top:-3.4em;bottom:3.4em}.dn-cama.dn-cena .dn-queda{top:8.9em;margin-left:-1.94em}.dn-cama .dn-sombra{top:36.6em}
 }
+@media(min-width:1000px) and (max-width:1399px){#pagina .heroi-done .dn-fijo h2{font-size:3.1vw}}
 @media(min-width:1000px){
   #pagina > section.faixa.heroi.heroi-done{padding:0 30px 66px}
   .dn{padding-top:110px}
@@ -1391,7 +1394,7 @@ h2 .lin{white-space:nowrap}
     var tique = '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M37 13A17 17 0 1 0 40 25" /><path d="M14 21l9 10L42 8"/></svg>';
     return '<section class="faixa heroi heroi-done"><div class="dn">' +
       cenaLivro(c) +
-      '<div class="dn-tit"><h1>' + t(c.titulo_menor) + '</h1><h2>' + t(c.titulo_maior) + '</h2></div>' +
+      '<div class="dn-tit' + (+c.titular_em ? ' dn-fijo" style="--tit-em:' + (+c.titular_em) : '') + '"><h1>' + t(c.titulo_menor) + '</h1><h2>' + t(c.titulo_maior) + '</h2></div>' +
       (CHECKOUT ? '<div class="dn-cta"><svg class="dn-flecha" viewBox="0 0 120 70" aria-hidden="true"><g><path pathLength="1" d="M112 8C108 40 66 60 14 46"/><path pathLength="1" d="M34 30L12 46 36 62"/></g></svg><a class="cta" href="' + (irA ? '#' + esc(irA) + '" data-ir-a="' + esc(irA) : esc(CHECKOUT)) + '"><b>' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 6.8 4.2 3 4.5v13.6c3.8-.3 7 .3 9 2 2-1.700 5.200-2.300 9-2V4.500c-3.800-.3-7 .3-9 2zm0 0v13.600"/></svg>' +
         esc(b.texto) + '</b><span>' + esc(b.linha2) + '</span></a><p>' + esc(b.apoio) + '</p></div>' : '') +
